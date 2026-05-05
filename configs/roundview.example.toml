@@ -1,0 +1,47 @@
+[runtime]
+device_id = 0
+vpc_channel = 0
+channel_queue_depth = 8
+submit_timeout_ms = -1
+wait_timeout_ms = -1
+manage_acl = true
+manage_dvpp_sys = true
+acl_config_path = ""
+
+[input]
+width = 1920
+height = 1080
+width_stride = 1920
+height_stride = 1080
+format = "nv12"
+
+[output]
+width = 1024
+height = 1024
+width_stride = 1024
+height_stride = 1024
+format = "nv12"
+
+[stitch_table]
+type = "ipm"
+path = "tables/roundview_ipm.bin"
+bytes = 0
+ipm_entry_count = 0
+mini_order = false
+
+# For LUT Type1, switch type to "lut_type1" and provide both tables.
+# type = "lut_type1"
+# path = "tables/roundview_lut_type1.bin"
+# bytes = 12582912
+# blend_path = "tables/roundview_blend.bin"
+# blend_bytes = 1048576
+
+[file_io]
+input_paths = [
+  "frames/front.nv12",
+  "frames/right.nv12",
+  "frames/rear.nv12",
+  "frames/left.nv12",
+]
+output_path = "out/surround.nv12"
+compact_input_files = false
