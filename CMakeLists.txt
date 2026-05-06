@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(MDC_STITCH_BUILD_APP "Build the raw-file roundview stitching executable" ON)
+option(MDC_STITCH_BUILD_EXAMPLES "Build standalone examples" ON)
 set(MDC_STITCH_TOMLPLUSPLUS_VENDOR_DIR
     "${CMAKE_CURRENT_SOURCE_DIR}/third_party/tomlplusplus"
     CACHE PATH
@@ -78,4 +79,11 @@ target_compile_options(mdc_roundview_stitcher PRIVATE -Wall -Wextra -Wpedantic)
 if(MDC_STITCH_BUILD_APP)
     add_executable(roundview_stitch src/main.cpp)
     target_link_libraries(roundview_stitch PRIVATE mdc_roundview_stitcher)
+endif()
+
+if(MDC_STITCH_BUILD_EXAMPLES)
+    add_executable(direct_roundview_mock examples/direct_roundview_mock.cpp)
+    target_include_directories(direct_roundview_mock PRIVATE "${ASCEND_INCLUDE_DIR}")
+    target_link_libraries(direct_roundview_mock PRIVATE "${ASCENDCL_LIB}" "${ACL_DVPP_MPI_LIB}")
+    target_compile_options(direct_roundview_mock PRIVATE -Wall -Wextra -Wpedantic)
 endif()

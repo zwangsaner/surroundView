@@ -57,6 +57,36 @@ The executable reads the four input frames, copies them into DVPP memory,
 configures the stitching table, runs one VPC task, waits for completion, and
 writes the output raw frame.
 
+To convert ordinary RGB image files into the raw input format from the TOML
+`[input]` section:
+
+```bash
+python3 -m pip install pillow
+python3 scripts/rgb_to_raw_input.py front.png frames/front.nv12 \
+  --config configs/roundview.example.toml --resize
+```
+
+The script supports `nv12`, `nv21`, `rgb888`, and `bgr888`. For the roundview
+input path, use `nv12` or `nv21` to match the runtime validation.
+
+## Run a direct mock API call
+
+For a minimal call-path test without the `RoundviewStitcher` wrapper, build and
+run the standalone mock example:
+
+```bash
+cmake -S . -B build -DMDC_STITCH_BUILD_EXAMPLES=ON
+cmake --build build -j
+./build/direct_roundview_mock
+```
+
+The example allocates four synthetic NV12 input frames in DVPP memory, creates a
+zero-filled mock IPM table, calls
+`hi_mpi_vpc_set_roundview_stitching_param`, then calls
+`hi_mpi_vpc_roundview_stitching` and waits for the task result. The mock table
+is only for interface testing, not for producing a calibrated surround-view
+image.
+
 ## TOML schema
 
 `[runtime]`

@@ -11,11 +11,11 @@
 
 namespace mdc_stitch {
 
-void checkAcl(aclError code, const char* expr);
-void checkHi(hi_s32 code, const char* expr);
+void checkAcl(aclError code, const char* expr, const char* file, int line);
+void checkHi(hi_s32 code, const char* expr, const char* file, int line);
 
-#define MDC_STITCH_CHECK_ACL(expr) ::mdc_stitch::checkAcl((expr), #expr)
-#define MDC_STITCH_CHECK_HI(expr) ::mdc_stitch::checkHi((expr), #expr)
+#define MDC_STITCH_CHECK_ACL(expr) ::mdc_stitch::checkAcl((expr), #expr, __FILE__, __LINE__)
+#define MDC_STITCH_CHECK_HI(expr) ::mdc_stitch::checkHi((expr), #expr, __FILE__, __LINE__)
 
 class AclDvppRuntime {
 public:

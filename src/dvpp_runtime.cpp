@@ -6,17 +6,25 @@
 
 namespace mdc_stitch {
 
-void checkAcl(aclError code, const char* expr)
+void checkAcl(aclError code, const char* expr, const char* file, int line)
 {
     if (code != ACL_SUCCESS) {
-        throw std::runtime_error(std::string(expr) + " failed, aclError=" + std::to_string(static_cast<int>(code)));
+        std::string message = std::string(file) + ":" + std::to_string(line) + " " + expr +
+                              " failed, aclError=" + std::to_string(static_cast<int>(code));
+        const char* recent_error = aclGetRecentErrMsg();
+        if (recent_error != nullptr && recent_error[0] != '\0') {
+            message += ", message=";
+            message += recent_error;
+        }
+        throw std::runtime_error(message);
     }
 }
 
-void checkHi(hi_s32 code, const char* expr)
+void checkHi(hi_s32 code, const char* expr, const char* file, int line)
 {
     if (code != 0) {
-        throw std::runtime_error(std::string(expr) + " failed, hi_s32=" + std::to_string(static_cast<int>(code)));
+        throw std::runtime_error(std::string(file) + ":" + std::to_string(line) + " " + expr +
+                                 " failed, hi_s32=" + std::to_string(static_cast<int>(code)));
     }
 }
 
